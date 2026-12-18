@@ -1,0 +1,6 @@
+{
+  "name": "Jéssica — Fisioterapia Domiciliar",
+  "description": "Atendimento fisioterapêutico domiciliar com atenção individualizada, conforto e dedicação à sua recuperação e qualidade de vida.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
