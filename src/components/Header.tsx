@@ -8,6 +8,7 @@ interface HeaderProps {
 const navLinks = [
   { href: '#inicio', label: 'Início' },
   { href: '#sobre', label: 'Sobre' },
+  { href: '#qualificacoes', label: 'Qualificações' },
   { href: '#atendimentos', label: 'Atendimentos' },
   { href: '#diferenciais', label: 'Diferenciais' },
   { href: '#contato', label: 'Contato' },
@@ -59,7 +60,7 @@ export function Header({ onNavigateToBooking }: HeaderProps) {
 
         <nav
           aria-label="Navegação principal"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-5 lg:flex xl:gap-7"
         >
           {navLinks.map((link) => (
             <a

@@ -4,7 +4,7 @@ export function DifferentialsSection() {
   return (
     <section
       id="diferenciais"
-      className="border-b border-[#26332A]/8 bg-[#FFFFFF] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#26332A]/8 bg-[#F3F5F1] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="max-w-2xl">
@@ -22,7 +22,7 @@ export function DifferentialsSection() {
           {differentialItems.map((item) => (
             <div
               key={item.index}
-              className="rounded-2xl border border-[#26332A]/12 bg-[#F3F5F1]/65 p-6"
+              className="rounded-2xl border border-[#26332A]/12 bg-[#FFFFFF] p-6"
             >
               <span className="text-xs font-semibold tabular-nums text-[#0B6623]">
                 {item.index}

@@ -39,6 +39,7 @@ const initialFormState: AppointmentRequestForm = {
   fullName: '',
   phone: '',
   modalityId: serviceModalities[0]?.id ?? 'a-definir',
+  careNeed: '',
   preferredDate: '',
   preferredPeriod: '',
   neighborhood: '',
@@ -122,7 +123,7 @@ export function BookingSection({
   return (
     <section
       id="agendamento"
-      className="border-b border-[#26332A]/8 bg-[#F3F5F1] py-16 sm:py-20 lg:py-24"
+      className="border-b border-[#26332A]/8 bg-[#FFFFFF] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -138,7 +139,7 @@ export function BookingSection({
               atendimento domiciliar e encaminhá-la diretamente pelo WhatsApp.
             </p>
 
-            <div className="mt-8 space-y-4 rounded-2xl border border-[#26332A]/10 bg-[#FFFFFF] p-6">
+            <div className="mt-8 space-y-4 rounded-2xl border border-[#26332A]/10 bg-[#F3F5F1]/75 p-6">
               <div className="flex items-start gap-3">
                 <AlertCircle
                   className="mt-0.5 h-5 w-5 shrink-0 text-[#0B6623]"
@@ -387,6 +388,39 @@ export function BookingSection({
                           className="mt-1.5 text-xs font-medium text-red-700"
                         >
                           {errors.modalityId}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label
+                        htmlFor="booking-care-need"
+                        className="block text-sm font-medium text-[#164D27]"
+                      >
+                        Necessidade do atendimento *
+                      </label>
+                      <input
+                        id="booking-care-need"
+                        name="careNeed"
+                        type="text"
+                        maxLength={180}
+                        value={form.careNeed}
+                        onChange={(e) =>
+                          handleFieldChange('careNeed', e.target.value)
+                        }
+                        placeholder="Ex.: avaliação de mobilidade, desconforto lombar ou acompanhamento pós-operatório"
+                        aria-invalid={Boolean(errors.careNeed)}
+                        aria-describedby={
+                          errors.careNeed ? 'error-care-need' : undefined
+                        }
+                        className="mt-1.5 w-full rounded-xl border border-[#26332A]/20 bg-[#FFFFFF] px-4 py-3 text-sm text-[#26332A] placeholder:text-[#26332A]/45 focus:border-[#0B6623]"
+                      />
+                      {errors.careNeed && (
+                        <p
+                          id="error-care-need"
+                          className="mt-1.5 text-xs font-medium text-red-700"
+                        >
+                          {errors.careNeed}
                         </p>
                       )}
                     </div>

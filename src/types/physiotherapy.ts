@@ -9,6 +9,9 @@ export interface ServiceModality {
   slug: string;
   name: string;
   shortDescription: string;
+  benefits: string[];
+  imageSrc?: string;
+  imageAlt?: string;
   iconName: 'bone' | 'heart-handshake' | 'activity' | 'shield-check' | 'sparkles-care';
   isProvisionalSuggestion: boolean;
 }
@@ -20,10 +23,40 @@ export interface ProfessionalProfile {
   photoAlt: string;
   photoCaptionNote: string;
   biography: string;
+  serviceAreas: string[];
+  servicesSummary: string;
   academicFormation: string;
   professionalExperience: string;
   crefitoRegistration: string;
-  certifications: string[];
+  certificationsSummary: string;
+}
+
+export interface CourseCertificate {
+  id: string;
+  courseName: string;
+  workloadHours: number;
+  workloadLabel: string;
+  instructor: string;
+  eventName: string;
+  informedDateLabel: string;
+  chronologicalDate: string;
+  issuingInstitution: string;
+  /**
+   * Caminho para a imagem original do certificado quando disponibilizada
+   * (ex: '/certificados/certificado-ventosaterapia.jpg').
+   * Mantenha null até anexar o arquivo original sem modificações.
+   */
+  originalImageSrc: string | null;
+  originalImageAlt: string;
+  nameSpellingPendingConfirmation: boolean;
+  emissionDatePendingVerification: boolean;
+  verificationNotes: string;
+}
+
+export interface ServiceCoverageConfig {
+  cities: string[];
+  neighborhoods: string[];
+  coverageNote: string;
 }
 
 export interface HomeCareStep {
@@ -72,6 +105,7 @@ export interface AppointmentRequestForm {
   fullName: string;
   phone: string;
   modalityId: string;
+  careNeed: string;
   preferredDate: string;
   preferredPeriod: AppointmentPeriod | '';
   neighborhood: string;
@@ -84,6 +118,7 @@ export interface FormValidationErrors {
   fullName?: string;
   phone?: string;
   modalityId?: string;
+  careNeed?: string;
   preferredDate?: string;
   preferredPeriod?: string;
   neighborhood?: string;

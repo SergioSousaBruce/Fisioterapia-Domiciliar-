@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { BookingSection } from './components/BookingSection';
+import { CertificationsSection } from './components/CertificationsSection';
 import { ContactSection } from './components/ContactSection';
 import { DifferentialsSection } from './components/DifferentialsSection';
 import { Footer } from './components/Footer';
@@ -43,6 +44,7 @@ export default function App() {
       <main id="conteudo-principal">
         <HeroSection onScheduleClick={scrollToBooking} />
         <AboutSection />
+        <CertificationsSection />
         <ServicesSection onSelectModality={handleSelectModality} />
         <HomeCareProcessSection />
         <DifferentialsSection />

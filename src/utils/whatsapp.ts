@@ -76,6 +76,11 @@ export function validateAppointmentForm(
     errors.modalityId = 'Selecione uma modalidade ou opção de interesse.';
   }
 
+  if (form.careNeed.trim().length < 3) {
+    errors.careNeed =
+      'Informe brevemente o motivo ou necessidade do atendimento.';
+  }
+
   if (!form.preferredDate) {
     errors.preferredDate = 'Selecione uma data pretendida para o atendimento.';
   } else if (form.preferredDate < getTodayIsoDate()) {
@@ -122,6 +127,7 @@ export function buildAppointmentWhatsappMessage(
     `• Nome completo: ${form.fullName.trim()}`,
     `• Telefone/WhatsApp: ${form.phone.trim()}`,
     `• Modalidade desejada: ${modalityName}`,
+    `• Necessidade do atendimento: ${form.careNeed.trim()}`,
     `• Data pretendida: ${formatDateToPtBr(form.preferredDate)}`,
     `• Período preferido: ${form.preferredPeriod}`,
     `• Bairro: ${form.neighborhood.trim()}`,

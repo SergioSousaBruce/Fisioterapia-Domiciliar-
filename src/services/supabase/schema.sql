@@ -43,6 +43,7 @@ create table if not exists public.appointment_requests (
   modality_id uuid references public.modalities (id) on delete set null,
   patient_full_name text not null,
   patient_phone text not null,
+  care_need text not null,
   preferred_date date not null,
   preferred_period text not null,
   neighborhood text not null,
@@ -55,6 +56,30 @@ create table if not exists public.appointment_requests (
   ),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
+);
+
+create table if not exists public.course_certificates (
+  id uuid primary key default gen_random_uuid(),
+  professional_id uuid not null references public.professionals (id) on delete cascade,
+  course_name text not null,
+  workload_hours integer not null,
+  instructor_name text not null,
+  event_name text not null,
+  informed_realization_date date not null,
+  issuing_institution text not null,
+  original_image_url text,
+  name_spelling_confirmed boolean not null default false,
+  emission_date_confirmed boolean not null default false,
+  is_public boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.service_locations (
+  id uuid primary key default gen_random_uuid(),
+  professional_id uuid not null references public.professionals (id) on delete cascade,
+  city text not null,
+  neighborhood text,
+  is_active boolean not null default true
 );
 
 create table if not exists public.request_notifications (
@@ -82,6 +107,8 @@ alter table public.professionals enable row level security;
 alter table public.modalities enable row level security;
 alter table public.availability_slots enable row level security;
 alter table public.appointment_requests enable row level security;
+alter table public.course_certificates enable row level security;
+alter table public.service_locations enable row level security;
 alter table public.request_notifications enable row level security;
 alter table public.appointment_history enable row level security;
 
@@ -92,6 +119,14 @@ create policy "Public read active professionals"
 
 create policy "Public read active modalities"
   on public.modalities for select
+  using (is_active = true);
+
+create policy "Public read public certificates"
+  on public.course_certificates for select
+  using (is_public = true);
+
+create policy "Public read active service locations"
+  on public.service_locations for select
   using (is_active = true);
 
 -- Inserção pública controlada para solicitações com consentimento LGPD

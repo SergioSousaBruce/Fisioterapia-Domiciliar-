@@ -17,7 +17,7 @@ export function ContactSection() {
   return (
     <section
       id="contato"
-      className="bg-[#FFFFFF] py-16 sm:py-20 lg:py-24"
+      className="bg-[#F3F5F1] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -46,7 +46,7 @@ export function ContactSection() {
                   <span>Conversar pelo WhatsApp</span>
                 </a>
               ) : (
-                <div className="rounded-xl border border-[#26332A]/12 bg-[#F3F5F1] p-4">
+                <div className="rounded-xl border border-[#26332A]/12 bg-[#FFFFFF] p-4">
                   <div className="flex items-center gap-2.5 text-[#164D27]">
                     <MessageCircle
                       className="h-4 w-4 shrink-0 text-[#0B6623]"
@@ -58,11 +58,11 @@ export function ContactSection() {
                   </div>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#26332A]/75">
                     Configure{' '}
-                    <code className="rounded bg-[#FFFFFF] px-1.5 py-0.5">
+                    <code className="rounded bg-[#F3F5F1] px-1.5 py-0.5">
                       contactConfig.whatsappNumber
                     </code>{' '}
                     em{' '}
-                    <code className="rounded bg-[#FFFFFF] px-1.5 py-0.5">
+                    <code className="rounded bg-[#F3F5F1] px-1.5 py-0.5">
                       src/config/siteConfig.ts
                     </code>{' '}
                     para ativar o link direto.
@@ -73,7 +73,7 @@ export function ContactSection() {
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-            <div className="rounded-2xl border border-[#26332A]/12 bg-[#F3F5F1]/65 p-6">
+            <div className="rounded-2xl border border-[#26332A]/12 bg-[#FFFFFF] p-6">
               <div className="flex items-center gap-2.5 text-[#0B6623]">
                 <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <h3 className="font-[var(--font-sans)] text-sm font-semibold text-[#164D27]">
@@ -87,7 +87,7 @@ export function ContactSection() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#26332A]/12 bg-[#F3F5F1]/65 p-6">
+            <div className="rounded-2xl border border-[#26332A]/12 bg-[#FFFFFF] p-6">
               <div className="flex items-center gap-2.5 text-[#0B6623]">
                 <Instagram className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <h3 className="font-[var(--font-sans)] text-sm font-semibold text-[#164D27]">
@@ -110,7 +110,7 @@ export function ContactSection() {
               )}
             </div>
 
-            <div className="rounded-2xl border border-[#26332A]/12 bg-[#F3F5F1]/65 p-6">
+            <div className="rounded-2xl border border-[#26332A]/12 bg-[#FFFFFF] p-6">
               <div className="flex items-center gap-2.5 text-[#0B6623]">
                 <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <h3 className="font-[var(--font-sans)] text-sm font-semibold text-[#164D27]">
@@ -122,7 +122,7 @@ export function ContactSection() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#26332A]/12 bg-[#F3F5F1]/65 p-6">
+            <div className="rounded-2xl border border-[#26332A]/12 bg-[#FFFFFF] p-6">
               <div className="flex items-center gap-2.5 text-[#0B6623]">
                 <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <h3 className="font-[var(--font-sans)] text-sm font-semibold text-[#164D27]">

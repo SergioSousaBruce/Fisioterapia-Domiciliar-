@@ -1,19 +1,25 @@
 import type {
   ContactConfiguration,
+  CourseCertificate,
   DifferentialItem,
   HomeCareStep,
   ProfessionalProfile,
+  ServiceCoverageConfig,
   ServiceModality,
 } from '../types/physiotherapy';
 
 /**
  * CONFIGURAÇÃO CENTRAL DO SITE — JÉSSICA FISIOTERAPIA DOMICILIAR
  * -------------------------------------------------------------------------
- * Edite este arquivo para atualizar informações de contato, número do WhatsApp,
- * registro no CREFITO, formação, modalidades confirmadas e região atendida.
+ * Edite este arquivo para atualizar:
+ * - Contato, WhatsApp e Instagram (contactConfig)
+ * - Perfil profissional, áreas de atendimento e formação (professionalProfile)
+ * - Cidades e bairros atendidos (serviceCoverage)
+ * - Serviços e modalidades (serviceModalities)
+ * - Cursos e certificados (courseCertifications)
  *
- * IMPORTANTE: Nenhum dado clínico, número de telefone ou credencial fictícia
- * deve ser inserido aqui antes da confirmação oficial da profissional.
+ * IMPORTANTE: Nenhum dado clínico, número de telefone, endereço comercial
+ * ou credencial fictícia deve ser inserido aqui antes da confirmação oficial.
  */
 
 export const siteImages = {
@@ -47,20 +53,40 @@ export const professionalProfile: ProfessionalProfile = {
   photoCaptionNote:
     'Espaço reservado para fotografia oficial da profissional.',
   biography:
-    'Espaço reservado para a apresentação pessoal de Jéssica, sua trajetória na fisioterapia e sua abordagem acolhedora no cuidado realizado no conforto da residência de cada paciente.',
+    'Espaço reservado para a apresentação pessoal de Jéssica, sua trajetória na fisioterapia e sua abordagem acolhedora no cuidado realizado diretamente na residência de cada paciente.',
+  serviceAreas: [
+    'Atendimento fisioterapêutico exclusivamente em domicílio',
+    'Áreas clínicas de atuação — em confirmação pela profissional',
+  ],
+  servicesSummary:
+    'Modalidades iniciais listadas na seção de Atendimentos, com confirmação individual de escopo e disponibilidade no contato.',
   academicFormation: 'Graduação em Fisioterapia — instituição e ano a confirmar',
   professionalExperience:
     'Experiência profissional e áreas de atuação — informações a confirmar',
   crefitoRegistration: 'Registro no CREFITO — número a confirmar',
-  certifications: [
-    'Cursos de extensão e aprimoramento — lista em atualização pela profissional',
-    'Especializações e certificações complementares — a confirmar',
+  certificationsSummary:
+    '3 cursos de formação complementar com certificados originais cadastrados na seção de Qualificações.',
+};
+
+/**
+ * Cidades e bairros atendidos no atendimento domiciliar.
+ * Adicione itens nos arrays `cities` e `neighborhoods` quando definidos pela profissional.
+ */
+export const serviceCoverage: ServiceCoverageConfig = {
+  cities: [
+    // Exemplo futuro: 'Cidade A'
   ],
+  neighborhoods: [
+    // Exemplo futuro: 'Centro', 'Bairro Jardim'
+  ],
+  coverageNote:
+    'Cidades e bairros atendidos estão em definição. Informe seu bairro na solicitação para verificação direta de disponibilidade de deslocamento.',
 };
 
 /**
  * Modalidades iniciais sugeridas para apresentação.
  * Cada item possui `isProvisionalSuggestion: true` até confirmação formal pela profissional.
+ * Novos serviços podem ser adicionados neste array com descrição, benefícios e imagem opcional.
  */
 export const serviceModalities: ServiceModality[] = [
   {
@@ -69,6 +95,13 @@ export const serviceModalities: ServiceModality[] = [
     name: 'Fisioterapia Ortopédica',
     shortDescription:
       'Acompanhamento direcionado a desconfortos musculoesqueléticos, articulares e cuidados posturais no ambiente residencial.',
+    benefits: [
+      'Observação das tarefas e posturas reais do dia a dia em casa',
+      'Adaptação dos exercícios ao espaço disponível na residência',
+    ],
+    imageSrc: siteImages.heroHomePhysio,
+    imageAlt:
+      'Atendimento fisioterapêutico domiciliar com exercícios de mobilidade de membro superior em sala residencial',
     iconName: 'bone',
     isProvisionalSuggestion: true,
   },
@@ -78,6 +111,13 @@ export const serviceModalities: ServiceModality[] = [
     name: 'Fisioterapia Geriátrica',
     shortDescription:
       'Cuidado voltado à pessoa idosa com foco em autonomia nas rotinas da casa, equilíbrio e preservação de movimentos.',
+    benefits: [
+      'Treino de equilíbrio e deslocamento seguro nos próprios cômodos',
+      'Conforto para o paciente e tranquilidade para os familiares',
+    ],
+    imageSrc: siteImages.seniorMobilityCare,
+    imageAlt:
+      'Acompanhamento fisioterapêutico domiciliar de equilíbrio e mobilidade para pessoa idosa em sala residencial',
     iconName: 'heart-handshake',
     isProvisionalSuggestion: true,
   },
@@ -87,6 +127,10 @@ export const serviceModalities: ServiceModality[] = [
     name: 'Reabilitação Funcional',
     shortDescription:
       'Atividades planejadas para apoiar a mobilidade e a realização de tarefas cotidianas dentro do próprio espaço doméstico.',
+    benefits: [
+      'Exercícios alinhados às atividades diárias e mobiliário da casa',
+      'Ritmo individualizado sem deslocamentos externos',
+    ],
     iconName: 'activity',
     isProvisionalSuggestion: true,
   },
@@ -96,6 +140,10 @@ export const serviceModalities: ServiceModality[] = [
     name: 'Fisioterapia Preventiva',
     shortDescription:
       'Orientações de movimento, fortalecimento leve e adaptação ergonômica para promover bem-estar na rotina em casa.',
+    benefits: [
+      'Orientações práticas para postura e organização do ambiente doméstico',
+      'Estímulo regular à mobilidade com acompanhamento individual',
+    ],
     iconName: 'shield-check',
     isProvisionalSuggestion: true,
   },
@@ -105,8 +153,86 @@ export const serviceModalities: ServiceModality[] = [
     name: 'Recuperação Pós-operatória',
     shortDescription:
       'Acompanhamento domiciliar conforme orientações médicas após procedimentos cirúrgicos, respeitando o ritmo individual.',
+    benefits: [
+      'Evita deslocamentos desgastantes no período pós-cirúrgico',
+      'Atenção dedicada no conforto e privacidade do lar',
+    ],
     iconName: 'sparkles-care',
     isProvisionalSuggestion: true,
+  },
+];
+
+/**
+ * FORMAÇÃO COMPLEMENTAR E QUALIFICAÇÕES — CERTIFICADOS
+ * -------------------------------------------------------------------------
+ * Organizados automaticamente por ordem cronológica no componente.
+ *
+ * ATENÇÃO ÀS VERIFICAÇÕES PENDENTES:
+ * - Existe diferença na grafia do nome da profissional entre os dois certificados;
+ *   não padronize nem altere automaticamente até confirmação oficial.
+ * - Existe divergência entre a data de emissão e a data de realização indicada;
+ *   mantenha a data de emissão sem confirmação pública até conferência.
+ * - Para exibir as imagens originais dos certificados em tamanho ampliado,
+ *   salve os arquivos originais em `public/certificados/` (ou `src/assets/certificados/`)
+ *   sem alterações e informe o caminho em `originalImageSrc`.
+ */
+export const courseCertifications: CourseCertificate[] = [
+  {
+    id: 'cert-ventosaterapia-2025',
+    courseName: 'Minicurso de Ventosaterapia',
+    workloadHours: 5,
+    workloadLabel: '5 horas',
+    instructor: 'Prof. Dr. Luan Beltrão',
+    eventName: '1ª Jornada Acadêmica de Fisioterapia da UNOPAR',
+    informedDateLabel: '09 de outubro de 2025',
+    chronologicalDate: '2025-10-09',
+    issuingInstitution: 'IEA – Instituto Educacional Azevedo',
+    originalImageSrc:
+      '/assets/aistudio/WhatsApp_Image_2026-12-17_at_18.08.555_93cb4429.jpeg',
+    originalImageAlt:
+      'Imagem original do certificado do Minicurso de Ventosaterapia emitido pelo IEA – Instituto Educacional Azevedo',
+    nameSpellingPendingConfirmation: true,
+    emissionDatePendingVerification: true,
+    verificationNotes:
+      'Grafia do nome da profissional e data de emissão aguardam conferência antes da exibição definitiva desses campos.',
+  },
+  {
+    id: 'cert-liberacao-miofascial-2025',
+    courseName: 'Minicurso de Liberação Miofascial Manual',
+    workloadHours: 5,
+    workloadLabel: '5 horas',
+    instructor: 'Prof. Dr. Luan Beltrão',
+    eventName: '1ª Jornada Acadêmica de Fisioterapia da UNOPAR',
+    informedDateLabel: '09 de outubro de 2025',
+    chronologicalDate: '2025-10-09',
+    issuingInstitution: 'IEA – Instituto Educacional Azevedo',
+    originalImageSrc:
+      '/assets/aistudio/WhatsApp_Image_2026-12-17_at_18.09.22_d410a685.jpeg',
+    originalImageAlt:
+      'Imagem original do certificado do Minicurso de Liberação Miofascial Manual emitido pelo IEA – Instituto Educacional Azevedo',
+    nameSpellingPendingConfirmation: true,
+    emissionDatePendingVerification: true,
+    verificationNotes:
+      'Grafia do nome da profissional e data de emissão aguardam conferência antes da exibição definitiva desses campos.',
+  },
+  {
+    id: 'cert-dry-needling-2025',
+    courseName: 'Curso Livre: Dry Needling',
+    workloadHours: 18,
+    workloadLabel: '18 horas',
+    instructor: 'Prof. Dr. Luan Beltrão',
+    eventName: 'Curso Livre — IEA',
+    informedDateLabel: '16 de novembro de 2025',
+    chronologicalDate: '2025-11-16',
+    issuingInstitution: 'IEA – Instituto Educacional Azevedo',
+    originalImageSrc:
+      '/assets/aistudio/WhatsApp_Image_2026-12-17_at_18.08.55_9fd479ac.jpeg',
+    originalImageAlt:
+      'Imagem original do certificado do Curso Livre de Dry Needling emitido pelo IEA – Instituto Educacional Azevedo',
+    nameSpellingPendingConfirmation: true,
+    emissionDatePendingVerification: false,
+    verificationNotes:
+      'Grafia do nome da profissional entre os certificados aguarda confirmação oficial.',
   },
 ];
 

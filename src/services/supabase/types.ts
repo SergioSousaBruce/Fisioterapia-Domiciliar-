@@ -57,6 +57,7 @@ export interface SupabaseAppointmentRequestRecord {
   modality_id: string | null;
   patient_full_name: string;
   patient_phone: string;
+  care_need: string;
   preferred_date: string;
   preferred_period: string;
   neighborhood: string;
@@ -67,6 +68,30 @@ export interface SupabaseAppointmentRequestRecord {
   status: AppointmentRequestStatus;
   created_at: string;
   updated_at: string;
+}
+
+export interface SupabaseCourseCertificateRecord {
+  id: string;
+  professional_id: string;
+  course_name: string;
+  workload_hours: number;
+  instructor_name: string;
+  event_name: string;
+  informed_realization_date: string;
+  issuing_institution: string;
+  original_image_url: string | null;
+  name_spelling_confirmed: boolean;
+  emission_date_confirmed: boolean;
+  is_public: boolean;
+  created_at: string;
+}
+
+export interface SupabaseServiceLocationRecord {
+  id: string;
+  professional_id: string;
+  city: string;
+  neighborhood: string | null;
+  is_active: boolean;
 }
 
 export interface SupabaseNotificationRecord {

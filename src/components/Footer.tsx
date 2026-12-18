@@ -8,6 +8,7 @@ interface FooterProps {
 const footerLinks = [
   { href: '#inicio', label: 'Início' },
   { href: '#sobre', label: 'Sobre' },
+  { href: '#qualificacoes', label: 'Qualificações' },
   { href: '#atendimentos', label: 'Atendimentos' },
   { href: '#diferenciais', label: 'Diferenciais' },
   { href: '#agendamento', label: 'Agendamento' },
